@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Contact V-Tech Solutions for web development, IT services, networking and technology solutions.">
+
+    <meta name="author" content="V-Tech Solutions">
+
+    <title>Contact | V-Tech Solutions</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+
+        :root {
+            --primary: #008cff;
+            --secondary: #00d9ff;
+            --background: #03060c;
+            --background-two: #07101d;
+            --card: rgba(12, 23, 40, 0.78);
+            --white: #ffffff;
+            --text: #d7e3f0;
+            --muted: #8d9bad;
+            --border: rgba(0, 140, 255, 0.2);
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(0, 140, 255, 0.08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(0, 217, 255, 0.05),
+                    transparent 30%
+                ),
+                var(--background);
+
+            color: var(--white);
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        header {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 78px;
+
+            z-index: 1000;
+
+            background:
+                rgba(3, 6, 12, 0.86);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+        }
+
+
+        nav {
+            width: 90%;
+            max-width: 1250px;
+
+            height: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: bold;
+
+            font-size: 18px;
+        }
+
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+
+            object-fit: contain;
+        }
+
+
+        .brand span {
+            color: var(--primary);
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: var(--secondary);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: -9px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--secondary);
+
+            transform:
+                translateX(-50%);
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links .active::after {
+            width: 100%;
+        }
+
+
+        .menu-button {
+            display: none;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+
+        /* ================================
+           HERO
+        ================================= */
+
+        .page-hero {
+            min-height: 48vh;
+
+            padding:
+                150px 7% 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .page-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background: var(--primary);
+
+            filter: blur(190px);
+
+            opacity: 0.08;
+
+            top: -250px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+        }
+
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 800px;
+        }
+
+
+        .hero-small {
+            color: var(--secondary);
+
+            text-transform: uppercase;
+
+            letter-spacing: 4px;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .page-hero h1 {
+            font-size:
+                clamp(45px, 7vw, 75px);
+
+            margin-bottom: 20px;
+        }
+
+
+        .page-hero h1 span {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .page-hero p {
+            color: var(--muted);
+
+            line-height: 1.9;
+
+            font-size: 16px;
+        }
+
+
+        /* ================================
+           CONTACT SECTION
+        ================================= */
+
+        .contact-section {
+            padding:
+                90px 7% 110px;
+
+            background:
+                var(--background-two);
+        }
+
+
+        .contact-container {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                0.85fr 1.15fr;
+
+            gap: 35px;
+        }
+
+
+        /* ================================
+           CONTACT INFO
+        ================================= */
+
+        .contact-info {
+            padding: 35px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            background:
+                var(--card);
+
+            height: fit-content;
+        }
+
+
+        .contact-info h2 {
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .contact-info > p {
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+        }
+
+
+        .info-item {
+            display: flex;
+
+            gap: 15px;
+
+            padding: 18px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.06);
+        }
+
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .info-icon {
+            min-width: 45px;
+            height: 45px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 12px;
+
+            background:
+                rgba(0,140,255,0.08);
+
+            border:
+                1px solid var(--border);
+
+            font-size: 20px;
+        }
+
+
+        .info-item h3 {
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .info-item p,
+        .info-item a {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            transition: 0.3s;
+        }
+
+
+        .info-item a:hover {
+            color: var(--secondary);
+        }
+
+
+        /* ================================
+           FORM
+        ================================= */
+
+        .contact-form {
+            padding: 35px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            background:
+                var(--card);
+        }
+
+
+        .contact-form h2 {
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .contact-form > p {
+            color: var(--muted);
+
+            line-height: 1.7;
+
+            margin-bottom: 28px;
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        .form-row {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        label {
+            display: block;
+
+            font-size: 13px;
+
+            color: var(--text);
+
+            margin-bottom: 8px;
+        }
+
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+
+            border-radius: 9px;
+
+            background:
+                rgba(0,0,0,0.25);
+
+            color: var(--white);
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color:
+                var(--primary);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(0,140,255,0.08);
+        }
+
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #667386;
+        }
+
+
+        select {
+            cursor: pointer;
+        }
+
+
+        select option {
+            background: #07101d;
+
+            color: white;
+        }
+
+
+        textarea {
+            min-height: 160px;
+
+            resize: vertical;
+        }
+
+
+        .form-note {
+            color: var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin:
+                0 0 20px;
+        }
+
+
+        .submit-button {
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            box-shadow:
+                0 0 25px
+                rgba(0,140,255,0.2);
+
+            transition: 0.35s;
+        }
+
+
+        .submit-button:hover {
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 0 35px
+                rgba(0,140,255,0.35);
+        }
+
+
+        /* ================================
+           FAQ
+        ================================= */
+
+        .faq-section {
+            padding:
+                100px 7%;
+        }
+
+
+        .section-title {
+            max-width: 750px;
+
+            margin:
+                0 auto 50px;
+
+            text-align: center;
+        }
+
+
+        .section-title small {
+            color: var(--secondary);
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+        }
+
+
+        .section-title h2 {
+            font-size:
+                clamp(32px, 5vw, 48px);
+
+            margin-top: 12px;
+        }
+
+
+        .section-title p {
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-top: 15px;
+        }
+
+
+        .faq-container {
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+
+        .faq-item {
+            border:
+                1px solid var(--border);
+
+            border-radius: 12px;
+
+            margin-bottom: 12px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.015);
+        }
+
+
+        .faq-question {
+            width: 100%;
+
+            padding: 20px;
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            text-align: left;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .faq-question span {
+            color: var(--secondary);
+
+            font-size: 20px;
+
+            transition: 0.3s;
+        }
+
+
+        .faq-answer {
+            max-height: 0;
+
+            overflow: hidden;
+
+            transition: 0.4s ease;
+
+            color: var(--muted);
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            padding:
+                0 20px;
+        }
+
+
+        .faq-item.open
+        .faq-answer {
+            max-height: 200px;
+
+            padding:
+                0 20px 20px;
+        }
+
+
+        .faq-item.open
+        .faq-question span {
+            transform:
+                rotate(45deg);
+        }
+
+
+        /* ================================
+           FOOTER
+        ================================= */
+
+        footer {
+            padding:
+                45px 7%;
+
+            text-align: center;
+
+            background: #020408;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.05);
+        }
+
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+
+        footer h3 span {
+            color: var(--primary);
+        }
+
+
+        footer p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* ================================
+           REVEAL
+        ================================= */
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                0.8s ease;
+        }
+
+
+        .reveal.active {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 850px) {
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            header {
+                height: 70px;
+            }
+
+
+            nav {
+                height: 70px;
+            }
+
+
+            .nav-links {
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                display: none;
+
+                flex-direction: column;
+
+                gap: 25px;
+
+                background:
+                    #050a12;
+
+                border-bottom:
+                    1px solid var(--border);
+            }
+
+
+            .nav-links.active {
+                display: flex;
+            }
+
+
+            .menu-button {
+                display: block;
+            }
+
+
+            .page-hero {
+                min-height: 45vh;
+
+                padding:
+                    130px 5% 65px;
+            }
+
+
+            .contact-section,
+            .faq-section {
+                padding:
+                    70px 5%;
+            }
+
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================
+         NAVIGATION
+    ================================= -->
+
+    <header>
+
+        <nav>
+
+
+            <a
+                href="index.html"
+                class="brand"
+            >
+
+                <img
+                    src="logo.png"
+                    alt="V-Tech Solutions Logo"
+                >
+
+                <div>
+                    V-TECH
+                    <span>SOLUTIONS</span>
+                </div>
+
+            </a>
+
+
+            <ul
+                class="nav-links"
+                id="navLinks"
+            >
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="services.html">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="contact.html"
+                        class="active"
+                    >
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div
+                class="menu-button"
+                id="menuButton"
+            >
+                ☰
+            </div>
+
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================================
+         HERO
+    ================================= -->
+
+    <section class="page-hero">
+
+
+        <div class="hero-content reveal">
+
+
+            <div class="hero-small">
+                Let's Talk
+            </div>
+
+
+            <h1>
+                Get In <span>Touch</span>
+            </h1>
+
+
+            <p>
+
+                Have a website idea, IT question or
+                technology project? Send a message and
+                let's discuss it.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ================================
+         CONTACT
+    ================================= -->
+
+    <section class="contact-section">
+
+
+        <div class="contact-container">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info reveal">
+
+
+                <h2>
+                    Contact V-Tech
+                </h2>
+
+
+                <p>
+
+                    Have something you'd like to discuss?
+                    You can reach V-Tech Solutions through
+                    the contact details below.
+
+                </p>
+
+
+                <div class="info-item">
+
+
+                    <div class="info-icon">
+                        📱
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Phone
+                        </h3>
+
+                        <a
+                            href="tel:09037398911"
+                        >
+                            09037398911
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="info-item">
+
+
+                    <div class="info-icon">
+                        📧
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Email
+                        </h3>
+
+                        <a
+                            href="mailto:futurevixen11@gmail.com"
+                        >
+                            futurevixen11@gmail.com
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="info-item">
+
+
+                    <div class="info-icon">
+                        💻
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Services
+                        </h3>
+
+                        <p>
+                            Web Development,
+                            IT & Technology Solutions
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="info-item">
+
+
+                    <div class="info-icon">
+                        ⏱️
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Response
+                        </h3>
+
+                        <p>
+                            We will respond as soon
+                            as possible.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form reveal">
+
+
+                <h2>
+                    Send A Message
+                </h2>
+
+
+                <p>
+
+                    Fill in the form below and tell us
+                    what you need help with.
+
+                </p>
+
+
+                <!--
+                    BACKEND-READY FORM
+
+                    Later, when we connect PHP/MySQL
+                    through XAMPP, we will change the
+                    action to our PHP processing file.
+
+                    The field names below should remain
+                    unchanged because the backend will
+                    use them.
+                -->
+
+
+                <form
+                    id="contactForm"
+                    action="contact.php"
+                    method="POST"
+                >
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required
+                                autocomplete="name"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                                autocomplete="email"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="service">
+                            Service
+                        </label>
+
+
+                        <select
+                            id="service"
+                            name="service"
+                            required
+                        >
+
+                            <option value="">
+                                Select a service
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Database">
+                                Database
+                            </option>
+
+                            <option value="Networking">
+                                Networking
+                            </option>
+
+                            <option value="Cybersecurity">
+                                Cybersecurity
+                            </option>
+
+                            <option value="Software Development">
+                                Software Development
+                            </option>
+
+                            <option value="IT Support">
+                                IT Support
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="subject">
+                            Subject
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="What would you like to discuss?"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message
+                        </label>
+
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <p class="form-note">
+
+                        By submitting this form, you are
+                        sending your information to V-Tech
+                        Solutions so we can respond to your
+                        request.
+
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                    >
+
+                        Send Message →
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ================================
+         FAQ
+    ================================= -->
+
+    <section class="faq-section">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                Questions
+            </small>
+
+
+            <h2>
+                Frequently Asked Questions
+            </h2>
+
+
+            <p>
+
+                A few quick answers about contacting
+                V-Tech Solutions.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="faq-container">
+
+
+            <div class="faq-item reveal">
+
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    What kind of websites can you build?
+
+                    <span>+</span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    We can build responsive websites,
+                    portfolio websites, business websites,
+                    landing pages and other custom web
+                    projects.
+
+                </div>
+
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    Can a website be connected to a database?
+
+                    <span>+</span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Yes. A website can use a backend such
+                    as PHP and a database such as MySQL
+                    to store and manage information.
+
+                </div>
+
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    How can I request a service?
+
+                    <span>+</span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Simply fill out the contact form with
+                    your name, email, service and message.
+                    We can then discuss the requirements.
+
+                </div>
+
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    Can I ask a technology question?
+
+                    <span>+</span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Yes. You can use the contact form to
+                    send a technology-related question or
+                    discuss an idea.
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer>
+
+
+        <h3>
+            V-TECH
+            <span>SOLUTIONS</span>
+        </h3>
+
+
+        <p>
+            We Code. We Connect. We Solve.
+        </p>
+
+
+        <br>
+
+
+        <p>
+            📱 09037398911
+            &nbsp; | &nbsp;
+            📧 futurevixen11@gmail.com
+        </p>
+
+
+        <br>
+
+
+        <p>
+            © 2026 V-Tech Solutions.
+            All Rights Reserved.
+        </p>
+
+
+    </footer>
+
+
+    <!-- ================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+
+        /* ================================
+           MOBILE MENU
+        ================================= */
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuButton.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle("active");
+
+            }
+        );
+
+
+        /* ================================
+           FAQ ACCORDION
+        ================================= */
+
+        const faqQuestions =
+            document.querySelectorAll(
+                ".faq-question"
+            );
+
+
+        faqQuestions.forEach(
+            function (question) {
+
+                question.addEventListener(
+                    "click",
+                    function () {
+
+                        const item =
+                            question.parentElement;
+
+                        item.classList.toggle(
+                            "open"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* ================================
+           SCROLL REVEAL
+        ================================= */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        function revealOnScroll() {
+
+            revealElements.forEach(
+                function (element) {
+
+                    const position =
+                        element
+                        .getBoundingClientRect()
+                        .top;
+
+
+                    if (
+                        position <
+                        window.innerHeight - 80
+                    ) {
+
+                        element.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        window.addEventListener(
+            "scroll",
+            revealOnScroll
+        );
+
+
+        revealOnScroll();
+
+
+        /* ================================
+           FORM FRONTEND VALIDATION
+        ================================= */
+
+        const contactForm =
+            document.getElementById(
+                "contactForm"
+            );
+
+
+        contactForm.addEventListener(
+            "submit",
+            function (event) {
+
+                const name =
+                    document.getElementById(
+                        "name"
+                    ).value.trim();
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+                const service =
+                    document.getElementById(
+                        "service"
+                    ).value;
+
+                const subject =
+                    document.getElementById(
+                        "subject"
+                    ).value.trim();
+
+                const message =
+                    document.getElementById(
+                        "message"
+                    ).value.trim();
+
+
+                if (
+                    !name ||
+                    !email ||
+                    !service ||
+                    !subject ||
+                    !message
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please fill in all fields."
+                    );
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>

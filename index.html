@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="V-Tech Solutions - Web Development and IT Solutions."
+    >
+
+    <meta
+        name="keywords"
+        content="web development, IT solutions, database, networking, cybersecurity"
+    >
+
+    <meta name="author" content="V-Tech Solutions">
+
+    <title>V-Tech Solutions | We Code. We Connect. We Solve.</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+
+        :root {
+
+            --primary: #008cff;
+            --secondary: #00d9ff;
+
+            --background: #03060c;
+            --background-two: #07101d;
+
+            --card: rgba(12, 23, 40, 0.75);
+
+            --white: #ffffff;
+            --text: #d7e3f0;
+            --muted: #8d9bad;
+
+            --border: rgba(0, 140, 255, 0.2);
+
+        }
+
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(0, 140, 255, 0.08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(0, 217, 255, 0.05),
+                    transparent 30%
+                ),
+                var(--background);
+
+            color: var(--white);
+
+            overflow-x: hidden;
+
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 78px;
+
+            z-index: 1000;
+
+            background:
+                rgba(3, 6, 12, 0.82);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+
+        }
+
+
+        nav {
+
+            width: 90%;
+
+            max-width: 1250px;
+
+            height: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: bold;
+
+            font-size: 18px;
+
+        }
+
+
+        .brand img {
+
+            width: 48px;
+            height: 48px;
+
+            object-fit: contain;
+
+        }
+
+
+        .brand span {
+            color: var(--primary);
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+
+        }
+
+
+        .nav-links a {
+
+            position: relative;
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--secondary);
+
+        }
+
+
+        .nav-links a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: -9px;
+
+            width: 0;
+
+            height: 2px;
+
+            background: var(--secondary);
+
+            transform: translateX(-50%);
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover::after {
+
+            width: 100%;
+
+        }
+
+
+        .menu-button {
+
+            display: none;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            min-height: 100vh;
+
+            padding:
+                150px 7%
+                90px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+
+        }
+
+
+        .hero-grid {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(0,140,255,0.035) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(0,140,255,0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 55px 55px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent
+                );
+
+            pointer-events: none;
+
+        }
+
+
+        .hero-content {
+
+            width: 60%;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .welcome {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: var(--secondary);
+
+            font-size: 13px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .welcome::before {
+
+            content: "";
+
+            width: 35px;
+
+            height: 2px;
+
+            background: var(--secondary);
+
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(48px, 7vw, 85px);
+
+            line-height: 0.98;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+        .hero h2 {
+
+            font-size:
+                clamp(21px, 3vw, 31px);
+
+            margin-bottom: 22px;
+
+            color: var(--text);
+
+        }
+
+
+        #typing {
+
+            color: var(--secondary);
+
+        }
+
+
+        .hero-description {
+
+            max-width: 650px;
+
+            color: var(--muted);
+
+            line-height: 1.9;
+
+            font-size: 16px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .button {
+
+            padding: 14px 25px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition: 0.35s;
+
+            display: inline-flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+        .primary-button {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            box-shadow:
+                0 0 25px rgba(0,140,255,0.25);
+
+        }
+
+
+        .primary-button:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 0 40px rgba(0,140,255,0.45);
+
+        }
+
+
+        .outline-button {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.02);
+
+        }
+
+
+        .outline-button:hover {
+
+            border-color: var(--primary);
+
+            color: var(--secondary);
+
+            transform: translateY(-5px);
+
+        }
+
+
+        /* =========================================
+           HERO LOGO
+        ========================================= */
+
+        .hero-visual {
+
+            position: absolute;
+
+            right: 6%;
+
+            width: 390px;
+
+            height: 390px;
+
+            display: grid;
+
+            place-items: center;
+
+        }
+
+
+        .orbit {
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 100%;
+
+            border:
+                1px solid rgba(0,140,255,0.25);
+
+            border-radius: 50%;
+
+            animation:
+                rotate 15s linear infinite;
+
+        }
+
+
+        .orbit::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 14px;
+
+            height: 14px;
+
+            background: var(--secondary);
+
+            border-radius: 50%;
+
+            top: 15px;
+
+            left: 50%;
+
+            box-shadow:
+                0 0 20px var(--secondary);
+
+        }
+
+
+        .hero-logo {
+
+            width: 250px;
+
+            animation:
+                floating 4s ease-in-out infinite;
+
+            filter:
+                drop-shadow(
+                    0 0 35px
+                    rgba(0,140,255,0.35)
+                );
+
+        }
+
+
+        @keyframes rotate {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+
+        }
+
+
+        /* =========================================
+           SECTION
+        ========================================= */
+
+        section {
+
+            padding:
+                110px 7%;
+
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            max-width: 700px;
+
+            margin:
+                0 auto 60px;
+
+        }
+
+
+        .section-title small {
+
+            color: var(--secondary);
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .section-title h2 {
+
+            font-size:
+                clamp(32px, 5vw, 48px);
+
+            margin-top: 12px;
+
+        }
+
+
+        .section-title p {
+
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-top: 15px;
+
+        }
+
+
+        /* =========================================
+           INTRODUCTION
+        ========================================= */
+
+        .intro {
+
+            background:
+                var(--background-two);
+
+        }
+
+
+        .intro-container {
+
+            max-width: 1050px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+        }
+
+
+        .intro-text h2 {
+
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .intro-text h2 span {
+
+            color: var(--primary);
+
+        }
+
+
+        .intro-text p {
+
+            color: var(--muted);
+
+            line-height: 1.9;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .intro-card {
+
+            padding: 35px;
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .intro-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+
+            height: 150px;
+
+            background: var(--primary);
+
+            filter: blur(80px);
+
+            opacity: 0.12;
+
+            right: -60px;
+
+            top: -60px;
+
+        }
+
+
+        .intro-card h3 {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .intro-card p {
+
+            color: var(--muted);
+
+            line-height: 1.8;
+
+        }
+
+
+        .quick-points {
+
+            margin-top: 25px;
+
+            display: grid;
+
+            gap: 13px;
+
+        }
+
+
+        .quick-point {
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+
+            color: var(--text);
+
+            font-size: 14px;
+
+        }
+
+
+        .quick-point span {
+
+            color: var(--secondary);
+
+        }
+
+
+        /* =========================================
+           SERVICES
+        ========================================= */
+
+        .services {
+
+            background: var(--background);
+
+        }
+
+
+        .service-grid {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+
+        }
+
+
+        .service-card {
+
+            padding: 32px;
+
+            min-height: 250px;
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            transition: 0.4s;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .service-card:hover {
+
+            transform:
+                translateY(-10px);
+
+            border-color:
+                rgba(0,140,255,0.7);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.3);
+
+        }
+
+
+        .service-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 14px;
+
+            background:
+                rgba(0,140,255,0.08);
+
+            border:
+                1px solid var(--border);
+
+            font-size: 28px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .service-card h3 {
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .service-card p {
+
+            color: var(--muted);
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           WHY CHOOSE US
+        ========================================= */
+
+        .why {
+
+            background:
+                var(--background-two);
+
+        }
+
+
+        .why-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .why-card {
+
+            padding: 28px 22px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,0.02);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .why-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .why-card .icon {
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .why-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .why-card p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================================
+           FIRST PROJECT
+        ========================================= */
+
+        .first-project {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            padding: 45px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(0,140,255,0.08),
+                    rgba(255,255,255,0.01)
+                );
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 45px;
+
+            align-items: center;
+
+        }
+
+
+        .project-number {
+
+            font-size: 80px;
+
+            font-weight: bold;
+
+            color:
+                rgba(0,140,255,0.15);
+
+        }
+
+
+        .first-project h3 {
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .first-project p {
+
+            color: var(--muted);
+
+            line-height: 1.8;
+
+        }
+
+
+        .project-tag {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding:
+                7px 13px;
+
+            border-radius: 20px;
+
+            color: var(--secondary);
+
+            background:
+                rgba(0,140,255,0.08);
+
+            border:
+                1px solid var(--border);
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           CONTACT PREVIEW
+        ========================================= */
+
+        .contact-preview {
+
+            background:
+                var(--background-two);
+
+            text-align: center;
+
+        }
+
+
+        .contact-box {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 50px 30px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            background:
+                var(--card);
+
+        }
+
+
+        .contact-box h2 {
+
+            font-size:
+                clamp(32px, 5vw, 48px);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .contact-box p {
+
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            max-width: 600px;
+
+            margin:
+                0 auto 30px;
+
+        }
+
+
+        .contact-details {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .contact-details a {
+
+            color: var(--secondary);
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            padding:
+                45px 7%;
+
+            text-align: center;
+
+            background: #020408;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.05);
+
+        }
+
+
+        footer h3 {
+
+            margin-bottom: 10px;
+
+        }
+
+
+        footer h3 span {
+
+            color: var(--primary);
+
+        }
+
+
+        footer p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           SCROLL BUTTON
+        ========================================= */
+
+        #topButton {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            width: 48px;
+
+            height: 48px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            display: none;
+
+            z-index: 999;
+
+        }
+
+
+        /* =========================================
+           ANIMATION
+        ========================================= */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                0.8s ease;
+
+        }
+
+
+        .reveal.active {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .hero-content {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+
+            .hero-description {
+
+                margin:
+                    0 auto 35px;
+
+            }
+
+
+            .hero-buttons {
+
+                justify-content: center;
+
+            }
+
+
+            .hero-visual {
+
+                opacity: 0.12;
+
+                right: 50%;
+
+                transform:
+                    translateX(50%);
+
+            }
+
+
+            .service-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .why-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .intro-container,
+            .first-project {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            header {
+
+                height: 70px;
+
+            }
+
+
+            nav {
+
+                height: 70px;
+
+            }
+
+
+            .nav-links {
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                display: none;
+
+                flex-direction: column;
+
+                gap: 25px;
+
+                background: #050a12;
+
+                border-bottom:
+                    1px solid var(--border);
+
+            }
+
+
+            .nav-links.active {
+
+                display: flex;
+
+            }
+
+
+            .menu-button {
+
+                display: block;
+
+            }
+
+
+            .hero {
+
+                padding:
+                    130px 5% 80px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 50px;
+
+            }
+
+
+            .hero-visual {
+
+                display: none;
+
+            }
+
+
+            section {
+
+                padding:
+                    80px 5%;
+
+            }
+
+
+            .service-grid,
+            .why-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .intro-text h2 {
+
+                font-size: 35px;
+
+            }
+
+
+            .first-project {
+
+                padding: 30px;
+
+            }
+
+
+            .project-number {
+
+                font-size: 60px;
+
+            }
+
+
+            .hero-buttons .button {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================= -->
+
+    <header>
+
+        <nav>
+
+
+            <a href="index.html" class="brand">
+
+                <img
+                    src="logo.png"
+                    alt="V-Tech Solutions Logo"
+                >
+
+                <div>
+                    V-TECH
+                    <span>SOLUTIONS</span>
+                </div>
+
+            </a>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <!-- These pages will be created later -->
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="services.html">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div
+                class="menu-button"
+                id="menuButton"
+            >
+                ☰
+            </div>
+
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="hero" id="home">
+
+
+        <div class="hero-grid"></div>
+
+
+        <div class="hero-content reveal">
+
+
+            <div class="welcome">
+                V-Tech Solutions
+            </div>
+
+
+            <h1>
+
+                We Build
+
+                <span>
+                    Digital
+                </span>
+
+                Solutions.
+
+            </h1>
+
+
+            <h2>
+
+                <span id="typing"></span>
+
+            </h2>
+
+
+            <p class="hero-description">
+
+                We create modern websites, software
+                solutions and reliable IT systems
+                designed to turn ideas into useful
+                digital experiences.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <a
+                    href="services.html"
+                    class="button primary-button"
+                >
+                    Explore Our Services →
+                </a>
+
+
+                <a
+                    href="contact.html"
+                    class="button outline-button"
+                >
+                    Start a Project
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="orbit"></div>
+
+            <img
+                src="logo.png"
+                class="hero-logo"
+                alt="V-Tech Solutions"
+            >
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         INTRODUCTION
+    ========================================= -->
+
+    <section class="intro">
+
+
+        <div class="intro-container">
+
+
+            <div class="intro-text reveal">
+
+
+                <div class="welcome">
+                    Who We Are
+                </div>
+
+
+                <h2>
+
+                    Technology With
+
+                    <span>
+                        Purpose.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    V-Tech Solutions is a technology-focused
+                    brand dedicated to creating modern digital
+                    experiences and practical IT solutions.
+
+                </p>
+
+
+                <p>
+
+                    Our goal is simple: use technology to
+                    transform ideas into useful, reliable
+                    and professional solutions.
+
+                </p>
+
+
+                <a
+                    href="about.html"
+                    class="button primary-button"
+                >
+                    Learn More About Us
+                </a>
+
+
+            </div>
+
+
+            <div class="intro-card reveal">
+
+
+                <h3>
+                    What We Focus On
+                </h3>
+
+
+                <p>
+
+                    We combine creativity, technology and
+                    problem-solving to build solutions
+                    that are useful today and ready for
+                    tomorrow.
+
+                </p>
+
+
+                <div class="quick-points">
+
+
+                    <div class="quick-point">
+                        <span>✓</span>
+                        Modern Digital Solutions
+                    </div>
+
+
+                    <div class="quick-point">
+                        <span>✓</span>
+                        Responsive Web Experiences
+                    </div>
+
+
+                    <div class="quick-point">
+                        <span>✓</span>
+                        Reliable IT Solutions
+                    </div>
+
+
+                    <div class="quick-point">
+                        <span>✓</span>
+                        Security-Focused Development
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         SERVICES PREVIEW
+    ========================================= -->
+
+    <section id="services">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                What We Do
+            </small>
+
+
+            <h2>
+                Our Services
+            </h2>
+
+
+            <p>
+
+                Technology solutions built with creativity,
+                reliability and security in mind.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+
+                    Modern, responsive and user-friendly
+                    websites for individuals, brands
+                    and businesses.
+
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🗄️
+                </div>
+
+                <h3>
+                    Database Management
+                </h3>
+
+                <p>
+
+                    Structured database solutions for
+                    storing, organizing and managing
+                    important information.
+
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🔗
+                </div>
+
+                <h3>
+                    Networking
+                </h3>
+
+                <p>
+
+                    Network configuration, troubleshooting
+                    and reliable communication solutions.
+
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    Cybersecurity
+                </h3>
+
+                <p>
+
+                    Security-focused approaches designed
+                    to help protect systems and information.
+
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Software Development
+                </h3>
+
+                <p>
+
+                    Useful software solutions designed
+                    to solve practical problems.
+
+                </p>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    ⚙️
+                </div>
+
+                <h3>
+                    IT Support
+                </h3>
+
+                <p>
+
+                    Technical assistance, troubleshooting
+                    and general IT support.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div style="text-align:center; margin-top:40px;">
+
+            <a
+                href="services.html"
+                class="button outline-button"
+            >
+                View All Services →
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         WHY V-TECH
+    ========================================= -->
+
+    <section class="why">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                Why V-Tech
+            </small>
+
+
+            <h2>
+                Why Work With Us?
+            </h2>
+
+
+            <p>
+
+                Our approach is built around creating
+                useful technology and delivering quality
+                solutions.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="why-grid">
+
+
+            <div class="why-card reveal">
+
+                <div class="icon">
+                    💡
+                </div>
+
+                <h3>
+                    Creative
+                </h3>
+
+                <p>
+                    We approach problems with fresh ideas
+                    and practical solutions.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Efficient
+                </h3>
+
+                <p>
+                    We focus on building solutions that
+                    are useful and efficient.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="icon">
+                    🔒
+                </div>
+
+                <h3>
+                    Security Focused
+                </h3>
+
+                <p>
+                    Security is considered when designing
+                    our digital solutions.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Future Ready
+                </h3>
+
+                <p>
+                    We continue learning and improving
+                    with modern technology.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         FIRST PROJECT
+    ========================================= -->
+
+    <section>
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                Our First Project
+            </small>
+
+
+            <h2>
+                Built From Scratch.
+            </h2>
+
+
+            <p>
+
+                This website represents the beginning
+                of the V-Tech Solutions journey.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="first-project reveal">
+
+
+            <div>
+
+                <div class="project-number">
+                    01
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    V-Tech Solutions Website
+                </h3>
+
+
+                <p>
+
+                    A professional technology website
+                    designed and developed from scratch
+                    using HTML, CSS and JavaScript,
+                    with a backend architecture planned
+                    for future PHP and MySQL integration.
+
+                </p>
+
+
+                <span class="project-tag">
+                    Web Development
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         CONTACT CALL TO ACTION
+    ========================================= -->
+
+    <section class="contact-preview">
+
+
+        <div class="contact-box reveal">
+
+
+            <h2>
+                Let's Build Something.
+            </h2>
+
+
+            <p>
+
+                Have an idea, a business website you need,
+                or an IT problem that needs a solution?
+                Let's turn your idea into reality.
+
+            </p>
+
+
+            <div class="contact-details">
+
+
+                <a href="tel:09037398911">
+                    📱 09037398911
+                </a>
+
+
+                <a
+                    href="mailto:futurevixen11@gmail.com"
+                >
+                    📧 futurevixen11@gmail.com
+                </a>
+
+
+            </div>
+
+
+            <a
+                href="contact.html"
+                class="button primary-button"
+            >
+                Contact V-Tech Solutions →
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+
+        <h3>
+
+            V-TECH
+            <span>SOLUTIONS</span>
+
+        </h3>
+
+
+        <p>
+            We Code. We Connect. We Solve.
+        </p>
+
+
+        <br>
+
+
+        <p>
+            © 2026 V-Tech Solutions.
+            All Rights Reserved.
+        </p>
+
+
+    </footer>
+
+
+    <!-- =========================================
+         SCROLL TO TOP
+    ========================================= -->
+
+    <button id="topButton">
+        ↑
+    </button>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+
+        /* =========================================
+           MOBILE MENU
+        ========================================= */
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuButton.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle("active");
+
+            }
+        );
+
+
+        /* =========================================
+           TYPING EFFECT
+        ========================================= */
+
+        const typing =
+            document.getElementById("typing");
+
+
+        const words = [
+
+            "Web Development",
+            "IT Solutions",
+            "Database Management",
+            "Networking",
+            "Cybersecurity"
+
+        ];
+
+
+        let wordIndex = 0;
+
+        let characterIndex = 0;
+
+        let deleting = false;
+
+
+        function typeWriter() {
+
+
+            const word =
+                words[wordIndex];
+
+
+            if (!deleting) {
+
+
+                typing.textContent =
+                    word.substring(
+                        0,
+                        characterIndex + 1
+                    );
+
+
+                characterIndex++;
+
+
+                if (
+                    characterIndex ===
+                    word.length
+                ) {
+
+                    deleting = true;
+
+                    setTimeout(
+                        typeWriter,
+                        1200
+                    );
+
+                    return;
+
+                }
+
+
+            } else {
+
+
+                typing.textContent =
+                    word.substring(
+                        0,
+                        characterIndex - 1
+                    );
+
+
+                characterIndex--;
+
+
+                if (
+                    characterIndex === 0
+                ) {
+
+                    deleting = false;
+
+                    wordIndex++;
+
+
+                    if (
+                        wordIndex ===
+                        words.length
+                    ) {
+
+                        wordIndex = 0;
+
+                    }
+
+                }
+
+            }
+
+
+            setTimeout(
+                typeWriter,
+                deleting ? 45 : 90
+            );
+
+        }
+
+
+        typeWriter();
+
+
+        /* =========================================
+           SCROLL REVEAL
+        ========================================= */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        function revealOnScroll() {
+
+
+            revealElements.forEach(
+                function (element) {
+
+
+                    const position =
+                        element
+                            .getBoundingClientRect()
+                            .top;
+
+
+                    if (
+                        position <
+                        window.innerHeight - 80
+                    ) {
+
+                        element.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        window.addEventListener(
+            "scroll",
+            revealOnScroll
+        );
+
+
+        revealOnScroll();
+
+
+        /* =========================================
+           SCROLL TO TOP
+        ========================================= */
+
+        const topButton =
+            document.getElementById(
+                "topButton"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+
+                if (
+                    window.scrollY > 500
+                ) {
+
+                    topButton.style.display =
+                        "block";
+
+                } else {
+
+                    topButton.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        topButton.addEventListener(
+            "click",
+            function () {
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>

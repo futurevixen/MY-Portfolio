@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="V-Tech Solutions services including web development, databases, networking, cybersecurity, software development and IT support.">
+
+    <meta name="keywords"
+        content="web development, IT services, database, networking, cybersecurity, software development">
+
+    <meta name="author" content="V-Tech Solutions">
+
+    <title>Services | V-Tech Solutions</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+
+        :root {
+            --primary: #008cff;
+            --secondary: #00d9ff;
+            --background: #03060c;
+            --background-two: #07101d;
+            --card: rgba(12, 23, 40, 0.75);
+            --white: #ffffff;
+            --text: #d7e3f0;
+            --muted: #8d9bad;
+            --border: rgba(0, 140, 255, 0.2);
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(0, 140, 255, 0.08),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(0, 217, 255, 0.05),
+                    transparent 30%
+                ),
+
+                var(--background);
+
+            color: var(--white);
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =====================================
+           HEADER
+        ====================================== */
+
+        header {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 78px;
+
+            z-index: 1000;
+
+            background:
+                rgba(3, 6, 12, 0.85);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+        }
+
+
+        nav {
+            width: 90%;
+            max-width: 1250px;
+
+            height: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: bold;
+
+            font-size: 18px;
+        }
+
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+
+            object-fit: contain;
+        }
+
+
+        .brand span {
+            color: var(--primary);
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: var(--text);
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: var(--secondary);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: -9px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--secondary);
+
+            transform:
+                translateX(-50%);
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links .active::after {
+            width: 100%;
+        }
+
+
+        .menu-button {
+            display: none;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================
+           HERO
+        ====================================== */
+
+        .page-hero {
+            min-height: 58vh;
+
+            padding:
+                150px 7% 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .page-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background: var(--primary);
+
+            filter: blur(190px);
+
+            opacity: 0.08;
+
+            top: -250px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+        }
+
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 850px;
+        }
+
+
+        .hero-small {
+            color: var(--secondary);
+
+            text-transform: uppercase;
+
+            letter-spacing: 4px;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .page-hero h1 {
+            font-size:
+                clamp(45px, 7vw, 75px);
+
+            margin-bottom: 20px;
+        }
+
+
+        .page-hero h1 span {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .page-hero p {
+            color: var(--muted);
+
+            line-height: 1.9;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================
+           GENERAL
+        ====================================== */
+
+        section {
+            padding:
+                100px 7%;
+        }
+
+
+        .section-title {
+            max-width: 750px;
+
+            margin:
+                0 auto 60px;
+
+            text-align: center;
+        }
+
+
+        .section-title small {
+            color: var(--secondary);
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+        }
+
+
+        .section-title h2 {
+            font-size:
+                clamp(32px, 5vw, 48px);
+
+            margin-top: 12px;
+        }
+
+
+        .section-title p {
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-top: 15px;
+        }
+
+
+        /* =====================================
+           SERVICES
+        ====================================== */
+
+        .services-section {
+            background:
+                var(--background-two);
+        }
+
+
+        .service-grid {
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .service-card {
+            padding: 38px;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.4s;
+        }
+
+
+        .service-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            background:
+                var(--primary);
+
+            filter: blur(100px);
+
+            opacity: 0;
+
+            right: -80px;
+            top: -80px;
+
+            transition: 0.4s;
+        }
+
+
+        .service-card:hover {
+            transform:
+                translateY(-10px);
+
+            border-color:
+                rgba(0,140,255,0.7);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.35);
+        }
+
+
+        .service-card:hover::before {
+            opacity: 0.12;
+        }
+
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 16px;
+
+            background:
+                rgba(0,140,255,0.08);
+
+            border:
+                1px solid var(--border);
+
+            font-size: 32px;
+
+            margin-bottom: 25px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .service-card h3 {
+            font-size: 25px;
+
+            margin-bottom: 15px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .service-card > p {
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-bottom: 22px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .service-list {
+            list-style: none;
+
+            display: grid;
+
+            gap: 10px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .service-list li {
+            color: var(--text);
+
+            font-size: 14px;
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: flex-start;
+
+            line-height: 1.5;
+        }
+
+
+        .service-list li span {
+            color: var(--secondary);
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================
+           PROCESS
+        ====================================== */
+
+        .process-section {
+            background:
+                var(--background);
+        }
+
+
+        .process-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .process-card {
+            padding: 30px 22px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.015);
+
+            text-align: center;
+
+            position: relative;
+
+            transition: 0.35s;
+        }
+
+
+        .process-card:hover {
+            transform:
+                translateY(-8px);
+
+            border-color:
+                var(--primary);
+        }
+
+
+        .process-number {
+            width: 48px;
+            height: 48px;
+
+            margin:
+                0 auto 18px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            font-weight: bold;
+        }
+
+
+        .process-card h3 {
+            margin-bottom: 10px;
+        }
+
+
+        .process-card p {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================
+           TECHNOLOGY
+        ====================================== */
+
+        .technology-section {
+            background:
+                var(--background-two);
+        }
+
+
+        .technology-grid {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .technology-card {
+            padding: 25px;
+
+            text-align: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,0.015);
+
+            transition: 0.3s;
+        }
+
+
+        .technology-card:hover {
+            border-color:
+                var(--primary);
+
+            transform:
+                translateY(-5px);
+        }
+
+
+        .technology-card h3 {
+            margin-bottom: 8px;
+        }
+
+
+        .technology-card p {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================
+           CTA
+        ====================================== */
+
+        .cta {
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,140,255,0.08),
+                    rgba(0,217,255,0.02)
+                );
+        }
+
+
+        .cta-box {
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+
+        .cta h2 {
+            font-size:
+                clamp(35px, 5vw, 50px);
+
+            margin-bottom: 18px;
+        }
+
+
+        .cta p {
+            color: var(--muted);
+
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+        }
+
+
+        .button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 14px 25px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition: 0.35s;
+        }
+
+
+        .primary-button {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            box-shadow:
+                0 0 25px
+                rgba(0,140,255,0.25);
+        }
+
+
+        .primary-button:hover {
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 0 40px
+                rgba(0,140,255,0.4);
+        }
+
+
+        /* =====================================
+           FOOTER
+        ====================================== */
+
+        footer {
+            padding:
+                45px 7%;
+
+            text-align: center;
+
+            background: #020408;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.05);
+        }
+
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+
+        footer h3 span {
+            color: var(--primary);
+        }
+
+
+        footer p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================
+           ANIMATIONS
+        ====================================== */
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                0.8s ease;
+        }
+
+
+        .reveal.active {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================
+           MOBILE
+        ====================================== */
+
+        @media (max-width: 900px) {
+
+            .process-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .technology-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            header {
+                height: 70px;
+            }
+
+
+            nav {
+                height: 70px;
+            }
+
+
+            .nav-links {
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                display: none;
+
+                flex-direction: column;
+
+                gap: 25px;
+
+                background:
+                    #050a12;
+
+                border-bottom:
+                    1px solid var(--border);
+            }
+
+
+            .nav-links.active {
+                display: flex;
+            }
+
+
+            .menu-button {
+                display: block;
+            }
+
+
+            .page-hero {
+                min-height: 52vh;
+
+                padding:
+                    130px 5% 70px;
+            }
+
+
+            section {
+                padding:
+                    75px 5%;
+            }
+
+
+            .service-grid,
+            .process-grid,
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .service-card {
+                padding: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header>
+
+        <nav>
+
+
+            <a href="index.html" class="brand">
+
+                <img
+                    src="logo.png"
+                    alt="V-Tech Solutions Logo"
+                >
+
+                <div>
+                    V-TECH
+                    <span>SOLUTIONS</span>
+                </div>
+
+            </a>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="services.html"
+                        class="active"
+                    >
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <div
+                class="menu-button"
+                id="menuButton"
+            >
+                ☰
+            </div>
+
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <section class="page-hero">
+
+
+        <div class="hero-content reveal">
+
+
+            <div class="hero-small">
+                What We Do
+            </div>
+
+
+            <h1>
+                Our <span>Services</span>
+            </h1>
+
+
+            <p>
+
+                From websites and databases to networking
+                and cybersecurity, we use technology to
+                create practical digital solutions.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         SERVICES
+    ====================================== -->
+
+    <section class="services-section">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                Technology Solutions
+            </small>
+
+
+            <h2>
+                What We Can Do
+            </h2>
+
+
+            <p>
+
+                Explore the technology areas that make
+                up V-Tech Solutions.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <!-- WEB DEVELOPMENT -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    🌐
+                </div>
+
+
+                <h3>
+                    Web Development
+                </h3>
+
+
+                <p>
+
+                    We build modern, responsive and
+                    interactive websites designed to
+                    provide a professional experience
+                    across different devices.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        Responsive website design
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        HTML, CSS and JavaScript
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Interactive user interfaces
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Backend-ready architecture
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- DATABASE -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    🗄️
+                </div>
+
+
+                <h3>
+                    Database Management
+                </h3>
+
+
+                <p>
+
+                    We work with structured data and
+                    database systems to help applications
+                    store and manage information.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        SQL database design
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        MySQL fundamentals
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Data organization
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Website database integration
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- NETWORKING -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    🔗
+                </div>
+
+
+                <h3>
+                    Networking
+                </h3>
+
+
+                <p>
+
+                    We explore computer networking and
+                    network infrastructure to understand
+                    how systems communicate.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        Network fundamentals
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        IP addressing
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Network configuration
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Network troubleshooting
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- CYBERSECURITY -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    🔐
+                </div>
+
+
+                <h3>
+                    Cybersecurity
+                </h3>
+
+
+                <p>
+
+                    We focus on security fundamentals and
+                    responsible security practices for
+                    protecting systems and information.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        Security fundamentals
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Network security concepts
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Secure development principles
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Ethical security practices
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- SOFTWARE -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    💻
+                </div>
+
+
+                <h3>
+                    Software Development
+                </h3>
+
+
+                <p>
+
+                    We develop software concepts designed
+                    to solve practical problems and improve
+                    digital workflows.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        Programming fundamentals
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Application concepts
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Problem solving
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        System integration
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- IT SUPPORT -->
+
+            <div class="service-card reveal">
+
+
+                <div class="service-icon">
+                    ⚙️
+                </div>
+
+
+                <h3>
+                    IT Support
+                </h3>
+
+
+                <p>
+
+                    Technical support and troubleshooting
+                    for common computer, software and
+                    technology problems.
+
+                </p>
+
+
+                <ul class="service-list">
+
+                    <li>
+                        <span>✓</span>
+                        Technical troubleshooting
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Software assistance
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        Computer setup
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        General IT guidance
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         WORK PROCESS
+    ====================================== -->
+
+    <section class="process-section">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                How We Work
+            </small>
+
+
+            <h2>
+                Our Process
+            </h2>
+
+
+            <p>
+
+                A simple approach that helps turn an idea
+                into a useful technology solution.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="process-grid">
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    01
+                </div>
+
+                <h3>
+                    Discover
+                </h3>
+
+                <p>
+
+                    Understand the problem, idea or goal
+                    before choosing a solution.
+
+                </p>
+
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    02
+                </div>
+
+                <h3>
+                    Plan
+                </h3>
+
+                <p>
+
+                    Define the structure, technology and
+                    steps needed to build the solution.
+
+                </p>
+
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    03
+                </div>
+
+                <h3>
+                    Build
+                </h3>
+
+                <p>
+
+                    Develop and connect the different
+                    components of the solution.
+
+                </p>
+
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <div class="process-number">
+                    04
+                </div>
+
+                <h3>
+                    Improve
+                </h3>
+
+                <p>
+
+                    Test, troubleshoot and improve the
+                    final result.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         TECHNOLOGY AREAS
+    ====================================== -->
+
+    <section class="technology-section">
+
+
+        <div class="section-title reveal">
+
+
+            <small>
+                Our Toolkit
+            </small>
+
+
+            <h2>
+                Technologies
+            </h2>
+
+
+            <p>
+
+                Technologies and areas we are learning,
+                practicing and working with.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="technology-grid">
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    HTML
+                </h3>
+
+                <p>
+                    Structure and semantic web development.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    CSS
+                </h3>
+
+                <p>
+                    Responsive layouts and visual design.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    JavaScript
+                </h3>
+
+                <p>
+                    Interactive and dynamic web experiences.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    PHP
+                </h3>
+
+                <p>
+                    Server-side development and backend logic.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    MySQL
+                </h3>
+
+                <p>
+                    Database storage and information management.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card reveal">
+
+                <h3>
+                    Networking
+                </h3>
+
+                <p>
+                    Computer networks and communication systems.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         CTA
+    ====================================== -->
+
+    <section class="cta">
+
+
+        <div class="cta-box reveal">
+
+
+            <h2>
+                Ready To Build?
+            </h2>
+
+
+            <p>
+
+                Have a website idea, software concept
+                or technology problem? Let's discuss
+                what you need.
+
+            </p>
+
+
+            <a
+                href="contact.html"
+                class="button primary-button"
+            >
+                Contact V-Tech Solutions →
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+
+        <h3>
+            V-TECH
+            <span>SOLUTIONS</span>
+        </h3>
+
+
+        <p>
+            We Code. We Connect. We Solve.
+        </p>
+
+
+        <br>
+
+
+        <p>
+            📱 09037398911
+            &nbsp; | &nbsp;
+            📧 futurevixen11@gmail.com
+        </p>
+
+
+        <br>
+
+
+        <p>
+            © 2026 V-Tech Solutions.
+            All Rights Reserved.
+        </p>
+
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+
+        /* ================================
+           MOBILE MENU
+        ================================= */
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuButton.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle("active");
+
+            }
+        );
+
+
+        /* ================================
+           SCROLL REVEAL
+        ================================= */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        function revealOnScroll() {
+
+            revealElements.forEach(
+                function (element) {
+
+                    const position =
+                        element
+                        .getBoundingClientRect()
+                        .top;
+
+
+                    if (
+                        position <
+                        window.innerHeight - 80
+                    ) {
+
+                        element.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        window.addEventListener(
+            "scroll",
+            revealOnScroll
+        );
+
+
+        revealOnScroll();
+
+
+    </script>
+
+
+</body>
+
+</html>
